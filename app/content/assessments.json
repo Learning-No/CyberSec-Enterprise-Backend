@@ -1,0 +1,56 @@
+{
+  "web-security-foundations": {
+    "title": "Web Security Foundations — Knowledge Check",
+    "pass_mark": 75,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What does authentication establish?",
+        "choices": [
+          "A user's identity",
+          "A user's permissions",
+          "A database backup",
+          "A network route"
+        ],
+        "answer": "A user's identity",
+        "explanation": "Authentication verifies identity; authorization evaluates permissions."
+      },
+      {
+        "id": "q2",
+        "prompt": "Where must access-control decisions be enforced?",
+        "choices": [
+          "Only in browser UI",
+          "On the server",
+          "Only in CSS",
+          "Only in a menu"
+        ],
+        "answer": "On the server",
+        "explanation": "Client-side controls are not a security boundary."
+      },
+      {
+        "id": "q3",
+        "prompt": "What does HTTPS primarily protect?",
+        "choices": [
+          "All application logic",
+          "Data in transit",
+          "All stored passwords automatically",
+          "Business authorization rules"
+        ],
+        "answer": "Data in transit",
+        "explanation": "HTTPS protects transport; application controls are still required."
+      },
+      {
+        "id": "q4",
+        "prompt": "What should be confirmed before a security assessment?",
+        "choices": [
+          "Written authorization and scope",
+          "A public IP to attack",
+          "A way to avoid monitoring",
+          "A production user's password"
+        ],
+        "answer": "Written authorization and scope",
+        "explanation": "Written scope defines approved systems, methods, timing, and stop conditions."
+      }
+    ]
+  }
+}
