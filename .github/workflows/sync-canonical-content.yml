@@ -1,0 +1,61 @@
+name: Sync canonical EOSP content
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/sync_curriculum.py"
+      - ".github/workflows/sync-canonical-content.yml"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: canonical-content-sync
+  cancel-in-progress: false
+
+jobs:
+  generate-content:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out backend
+        uses: actions/checkout@v4
+        with:
+          path: CyberSec-Enterprise-Backend
+
+      - name: Check out canonical content
+        uses: actions/checkout@v4
+        with:
+          repository: Learning-No/CyberSec-Enterprise-Content
+          ref: main
+          path: CyberSec-Enterprise-Content
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate backend lesson and assessment snapshots
+        working-directory: CyberSec-Enterprise-Backend
+        run: |
+          python scripts/sync_curriculum.py --content-dir ../CyberSec-Enterprise-Content
+
+      - name: Create content update pull request
+        uses: peter-evans/create-pull-request@v6
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          path: CyberSec-Enterprise-Backend
+          branch: automation/canonical-content-snapshot
+          delete-branch: true
+          commit-message: "chore(content): sync canonical EOSP lessons and assessments"
+          title: "Sync canonical EOSP lessons and assessments"
+          body: |
+            Automated snapshot generated from the main branch of
+            Learning-No/CyberSec-Enterprise-Content.
+
+            Review the generated lesson catalogue and assessment changes before merging.
+          add-paths: |
+            app/content/catalog.json
+            app/content/assessments.json
