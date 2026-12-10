@@ -1,5 +1,5 @@
 from datetime import datetime
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 class ModuleSummary(BaseModel):
     id: str
@@ -32,3 +32,26 @@ class CompleteModuleResponse(BaseModel):
     is_completed: bool
     completed_at: datetime
     message: str
+
+class AssessmentQuestion(BaseModel):
+    id: str
+    prompt: str
+    choices: list[str]
+
+class AssessmentResponse(BaseModel):
+    module_id: str
+    title: str
+    pass_mark: int
+    questions: list[AssessmentQuestion]
+
+class AssessmentSubmission(BaseModel):
+    answers: dict[str, str] = Field(min_length=1)
+
+class AssessmentResult(BaseModel):
+    module_id: str
+    score: int
+    passed: bool
+    pass_mark: int
+    correct_answers: int
+    total_questions: int
+    feedback: list[dict[str, str]]
