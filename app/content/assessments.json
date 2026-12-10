@@ -52,5 +52,815 @@
         "explanation": "Written scope defines approved systems, methods, timing, and stop conditions."
       }
     ]
+  },
+  "api-security-foundations": {
+    "title": "Api Security Foundations — Knowledge Check",
+    "pass_mark": 75,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Which check confirms that a caller may access a specific record?",
+        "choices": [
+          "Object-level authorization",
+          "DNS resolution",
+          "UI styling",
+          "Browser caching"
+        ],
+        "answer": "Object-level authorization",
+        "explanation": "Authorization must be checked for each protected object and action."
+      },
+      {
+        "id": "q2",
+        "prompt": "What is data minimization?",
+        "choices": [
+          "Return every database field",
+          "Return only data needed for the task",
+          "Disable all API responses",
+          "Store duplicate copies"
+        ],
+        "answer": "Return only data needed for the task",
+        "explanation": "Minimize response fields to what the caller needs."
+      },
+      {
+        "id": "q3",
+        "prompt": "Where should API input validation occur?",
+        "choices": [
+          "Only in the browser",
+          "Only in documentation",
+          "On the server",
+          "In a logo file"
+        ],
+        "answer": "On the server",
+        "explanation": "The server is the trusted enforcement point."
+      },
+      {
+        "id": "q4",
+        "prompt": "What should an API security review use?",
+        "choices": [
+          "Production customer credentials",
+          "Written scope and approved test cases",
+          "Random public endpoints",
+          "Unapproved personal data"
+        ],
+        "answer": "Written scope and approved test cases",
+        "explanation": "Reviews should use authorized scope and safe test data."
+      }
+    ]
+  },
+  "network-security-foundations": {
+    "title": "Network Security Foundations — Knowledge Check",
+    "pass_mark": 75,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What should an asset inventory record?",
+        "choices": [
+          "Only device colors",
+          "Ownership and business purpose",
+          "Employee passwords",
+          "Personal browsing history"
+        ],
+        "answer": "Ownership and business purpose",
+        "explanation": "Ownership and purpose help assess exposure and need."
+      },
+      {
+        "id": "q2",
+        "prompt": "What is network segmentation intended to do?",
+        "choices": [
+          "Increase unnecessary access",
+          "Limit communication between zones",
+          "Replace authentication",
+          "Disable monitoring"
+        ],
+        "answer": "Limit communication between zones",
+        "explanation": "Segmentation limits unnecessary communication paths."
+      },
+      {
+        "id": "q3",
+        "prompt": "Which evidence helps understand expected network behavior?",
+        "choices": [
+          "Approved architecture and flow records",
+          "Unverified rumors",
+          "Personal messages",
+          "A list of passwords"
+        ],
+        "answer": "Approved architecture and flow records",
+        "explanation": "Approved records establish intended communication."
+      },
+      {
+        "id": "q4",
+        "prompt": "How should remediation priority be determined?",
+        "choices": [
+          "Alphabetically",
+          "By asset importance, exposure, and business risk",
+          "By device age alone",
+          "At random"
+        ],
+        "answer": "By asset importance, exposure, and business risk",
+        "explanation": "Risk-based prioritization considers impact and evidence."
+      }
+    ]
+  },
+  "android-security-foundations": {
+    "title": "Android Security Foundations — Knowledge Check",
+    "pass_mark": 75,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Which Android component can present an app screen?",
+        "choices": [
+          "Activity",
+          "Firewall rule",
+          "DNS zone",
+          "Database index"
+        ],
+        "answer": "Activity",
+        "explanation": "Activities represent user-facing app screens."
+      },
+      {
+        "id": "q2",
+        "prompt": "What is a good mobile permission practice?",
+        "choices": [
+          "Request every permission",
+          "Request only permissions required for features",
+          "Reuse another app's permissions",
+          "Hide permission prompts"
+        ],
+        "answer": "Request only permissions required for features",
+        "explanation": "Permission minimization reduces unnecessary access."
+      },
+      {
+        "id": "q3",
+        "prompt": "Where should sensitive app data be kept?",
+        "choices": [
+          "In public logs",
+          "In platform-supported protected storage",
+          "In a public repository",
+          "In a screenshot folder"
+        ],
+        "answer": "In platform-supported protected storage",
+        "explanation": "Use platform protections and minimize sensitive storage."
+      },
+      {
+        "id": "q4",
+        "prompt": "What should a mobile review use?",
+        "choices": [
+          "An authorized test build",
+          "A stranger's phone",
+          "A production user's private data",
+          "An unknown app package"
+        ],
+        "answer": "An authorized test build",
+        "explanation": "Use authorized builds and documented review scope."
+      }
+    ]
+  },
+  "infrastructure-security-foundations": {
+    "title": "Infrastructure Security Foundations — Knowledge Check",
+    "pass_mark": 75,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What should an infrastructure inventory include?",
+        "choices": [
+          "Asset owner and approved configuration",
+          "Personal social accounts",
+          "Passwords in plain text",
+          "Unverified hostnames"
+        ],
+        "answer": "Asset owner and approved configuration",
+        "explanation": "Ownership and configuration baselines support governance."
+      },
+      {
+        "id": "q2",
+        "prompt": "What factors help prioritize a vulnerability?",
+        "choices": [
+          "Exposure, criticality, and evidence",
+          "File naming style",
+          "Monitor size",
+          "Keyboard layout"
+        ],
+        "answer": "Exposure, criticality, and evidence",
+        "explanation": "Prioritization should reflect business and technical risk."
+      },
+      {
+        "id": "q3",
+        "prompt": "How should a patch be validated?",
+        "choices": [
+          "Through approved change and retest processes",
+          "By changing production without approval",
+          "By ignoring dependencies",
+          "By deleting logs"
+        ],
+        "answer": "Through approved change and retest processes",
+        "explanation": "Change control and retesting make remediation verifiable."
+      },
+      {
+        "id": "q4",
+        "prompt": "Which makes a finding actionable?",
+        "choices": [
+          "Affected asset, evidence, risk, owner, and fix",
+          "A vague warning only",
+          "A screenshot containing secrets",
+          "An unsupported severity"
+        ],
+        "answer": "Affected asset, evidence, risk, owner, and fix",
+        "explanation": "A clear finding enables ownership and follow-up."
+      }
+    ]
+  },
+  "windows-security": {
+    "title": "Windows Security — Knowledge Check",
+    "pass_mark": 75,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What does least privilege mean?",
+        "choices": [
+          "Give everyone admin rights",
+          "Grant only access needed for a role",
+          "Share one account",
+          "Disable access reviews"
+        ],
+        "answer": "Grant only access needed for a role",
+        "explanation": "Least privilege limits unnecessary permissions."
+      },
+      {
+        "id": "q2",
+        "prompt": "Why separate daily and admin accounts?",
+        "choices": [
+          "To make passwords public",
+          "To reduce exposure of privileged access",
+          "To remove audit logs",
+          "To bypass approvals"
+        ],
+        "answer": "To reduce exposure of privileged access",
+        "explanation": "Separate identities reduce routine use of powerful accounts."
+      },
+      {
+        "id": "q3",
+        "prompt": "Which is a useful Windows security baseline?",
+        "choices": [
+          "Supported OS, updates, firewall, endpoint protection",
+          "Unpatched systems",
+          "Shared administrator password",
+          "Disabled security logging"
+        ],
+        "answer": "Supported OS, updates, firewall, endpoint protection",
+        "explanation": "A maintained baseline combines updates and protective controls."
+      },
+      {
+        "id": "q4",
+        "prompt": "How should an unusual security event be assessed?",
+        "choices": [
+          "In context with related events and asset ownership",
+          "Assume malicious immediately",
+          "Delete the event",
+          "Publish user details"
+        ],
+        "answer": "In context with related events and asset ownership",
+        "explanation": "Correlate evidence before concluding."
+      }
+    ]
+  },
+  "linux-security": {
+    "title": "Linux Security — Knowledge Check",
+    "pass_mark": 75,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What controls access to Linux files?",
+        "choices": [
+          "Ownership and permissions",
+          "Screen brightness",
+          "Browser bookmarks",
+          "DNS cache only"
+        ],
+        "answer": "Ownership and permissions",
+        "explanation": "Users, groups, ownership, and mode bits govern access."
+      },
+      {
+        "id": "q2",
+        "prompt": "Why minimize running services?",
+        "choices": [
+          "To reduce unnecessary exposure",
+          "To remove all system functions",
+          "To stop patching",
+          "To hide activity"
+        ],
+        "answer": "To reduce unnecessary exposure",
+        "explanation": "Fewer unnecessary services reduce attack surface."
+      },
+      {
+        "id": "q3",
+        "prompt": "What should be done with security logs?",
+        "choices": [
+          "Protect them and synchronize timestamps",
+          "Make them world-readable",
+          "Delete them weekly",
+          "Store secrets in them"
+        ],
+        "answer": "Protect them and synchronize timestamps",
+        "explanation": "Protected, reliable logs support investigation."
+      },
+      {
+        "id": "q4",
+        "prompt": "What is a good administrative practice?",
+        "choices": [
+          "Use least privilege and controlled elevation",
+          "Use root for every task",
+          "Share administrator credentials",
+          "Avoid updates"
+        ],
+        "answer": "Use least privilege and controlled elevation",
+        "explanation": "Controlled privilege reduces accidental and unauthorized changes."
+      }
+    ]
+  },
+  "identity-and-directory-services": {
+    "title": "Identity And Directory Services — Knowledge Check",
+    "pass_mark": 75,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What can directory groups determine?",
+        "choices": [
+          "Access to organizational resources",
+          "Monitor resolution",
+          "Cable length",
+          "Browser theme"
+        ],
+        "answer": "Access to organizational resources",
+        "explanation": "Group membership commonly influences authorization."
+      },
+      {
+        "id": "q2",
+        "prompt": "What is a stale account?",
+        "choices": [
+          "An account no longer needed or actively owned",
+          "A new approved user",
+          "A network switch",
+          "A backup policy"
+        ],
+        "answer": "An account no longer needed or actively owned",
+        "explanation": "Stale accounts should be reviewed and disabled through process."
+      },
+      {
+        "id": "q3",
+        "prompt": "How should privileged group membership be managed?",
+        "choices": [
+          "Periodic review and monitored changes",
+          "Open membership for everyone",
+          "No owner assigned",
+          "Shared credentials"
+        ],
+        "answer": "Periodic review and monitored changes",
+        "explanation": "Privileged membership needs accountable governance."
+      },
+      {
+        "id": "q4",
+        "prompt": "What is delegated administration?",
+        "choices": [
+          "Assigning limited administrative tasks",
+          "Giving all users global admin",
+          "Removing auditability",
+          "Sharing passwords"
+        ],
+        "answer": "Assigning limited administrative tasks",
+        "explanation": "Delegation can provide bounded permissions for defined responsibilities."
+      }
+    ]
+  },
+  "internal-network-security": {
+    "title": "Internal Network Security — Knowledge Check",
+    "pass_mark": 75,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What is a trust boundary?",
+        "choices": [
+          "A point where access or data assumptions change",
+          "A monitor edge",
+          "A file extension",
+          "A keyboard shortcut"
+        ],
+        "answer": "A point where access or data assumptions change",
+        "explanation": "Trust boundaries separate zones with different access assumptions."
+      },
+      {
+        "id": "q2",
+        "prompt": "What should firewall rules be compared against?",
+        "choices": [
+          "Approved business communication needs",
+          "Personal preferences",
+          "Random port lists",
+          "Unverified social posts"
+        ],
+        "answer": "Approved business communication needs",
+        "explanation": "Policies should reflect documented requirements."
+      },
+      {
+        "id": "q3",
+        "prompt": "What is an overly broad network rule?",
+        "choices": [
+          "A rule allowing more communication than required",
+          "A rule with an owner",
+          "A documented deny rule",
+          "A time-limited approved exception"
+        ],
+        "answer": "A rule allowing more communication than required",
+        "explanation": "Broad rules increase unnecessary access."
+      },
+      {
+        "id": "q4",
+        "prompt": "How should internal controls be validated?",
+        "choices": [
+          "Using approved architecture and benign checks",
+          "By disrupting production",
+          "By accessing unrelated systems",
+          "By ignoring change approval"
+        ],
+        "answer": "Using approved architecture and benign checks",
+        "explanation": "Use approved, non-disruptive validation methods."
+      }
+    ]
+  },
+  "cloud-security": {
+    "title": "Cloud Security — Knowledge Check",
+    "pass_mark": 75,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What does shared responsibility describe?",
+        "choices": [
+          "Division of security duties between provider and customer",
+          "A shared password",
+          "A backup file",
+          "A billing discount"
+        ],
+        "answer": "Division of security duties between provider and customer",
+        "explanation": "Responsibilities vary by cloud service model."
+      },
+      {
+        "id": "q2",
+        "prompt": "Which is a customer cloud responsibility?",
+        "choices": [
+          "Identity and data configuration",
+          "Provider's physical building security in every model",
+          "The public internet",
+          "Global DNS ownership"
+        ],
+        "answer": "Identity and data configuration",
+        "explanation": "Customers typically manage identities, data, and service configuration."
+      },
+      {
+        "id": "q3",
+        "prompt": "What is least privilege for cloud identities?",
+        "choices": [
+          "Grant only permissions needed",
+          "Use administrator for all workloads",
+          "Share access keys",
+          "Never review roles"
+        ],
+        "answer": "Grant only permissions needed",
+        "explanation": "Minimal permissions limit the impact of mistakes."
+      },
+      {
+        "id": "q4",
+        "prompt": "What should be avoided in source control?",
+        "choices": [
+          "Secrets and credentials",
+          "Public documentation",
+          "Example variable names",
+          "Non-sensitive diagrams"
+        ],
+        "answer": "Secrets and credentials",
+        "explanation": "Credentials should be managed through secure secret storage."
+      }
+    ]
+  },
+  "adversary-simulation-planning": {
+    "title": "Adversary Simulation Planning — Knowledge Check",
+    "pass_mark": 75,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What must exist before a security exercise?",
+        "choices": [
+          "Written authorization and scope",
+          "A public target list",
+          "An unapproved test account",
+          "A stealth plan"
+        ],
+        "answer": "Written authorization and scope",
+        "explanation": "Exercises require written approval and defined boundaries."
+      },
+      {
+        "id": "q2",
+        "prompt": "What is a defensive exercise objective?",
+        "choices": [
+          "Measure detection and response readiness",
+          "Access unrelated customer data",
+          "Disrupt services",
+          "Collect personal credentials"
+        ],
+        "answer": "Measure detection and response readiness",
+        "explanation": "Exercises should measure agreed defensive outcomes."
+      },
+      {
+        "id": "q3",
+        "prompt": "What is a stop condition?",
+        "choices": [
+          "A predefined trigger to pause or end an exercise",
+          "A success metric hidden from owners",
+          "A system password",
+          "A report title"
+        ],
+        "answer": "A predefined trigger to pause or end an exercise",
+        "explanation": "Stop conditions protect systems and people."
+      },
+      {
+        "id": "q4",
+        "prompt": "Who should know the exercise communications plan?",
+        "choices": [
+          "Approved stakeholders and response contacts",
+          "Only an anonymous participant",
+          "The public internet",
+          "Unrelated users"
+        ],
+        "answer": "Approved stakeholders and response contacts",
+        "explanation": "Communication paths ensure accountable coordination."
+      }
+    ]
+  },
+  "security-telemetry-and-detection": {
+    "title": "Security Telemetry And Detection — Knowledge Check",
+    "pass_mark": 75,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Why are synchronized timestamps useful?",
+        "choices": [
+          "They support event correlation",
+          "They increase CPU speed",
+          "They replace identity checks",
+          "They hide alerts"
+        ],
+        "answer": "They support event correlation",
+        "explanation": "Consistent time helps correlate records across systems."
+      },
+      {
+        "id": "q2",
+        "prompt": "What should a detection definition include?",
+        "choices": [
+          "Data sources, behavior, context, and owner",
+          "Only an alert name",
+          "A personal password",
+          "A random severity"
+        ],
+        "answer": "Data sources, behavior, context, and owner",
+        "explanation": "A detection needs context and an accountable response owner."
+      },
+      {
+        "id": "q3",
+        "prompt": "What is a false positive?",
+        "choices": [
+          "An alert that does not represent the suspected harmful behavior",
+          "A confirmed incident",
+          "A patch release",
+          "A backup"
+        ],
+        "answer": "An alert that does not represent the suspected harmful behavior",
+        "explanation": "False positives are alerts that do not match the suspected condition."
+      },
+      {
+        "id": "q4",
+        "prompt": "How can detection collection be tested safely?",
+        "choices": [
+          "Use approved benign test events",
+          "Deploy harmful software",
+          "Disable endpoint protection",
+          "Use real customer credentials"
+        ],
+        "answer": "Use approved benign test events",
+        "explanation": "Benign simulations validate collection without causing harm."
+      }
+    ]
+  },
+  "exercise-governance": {
+    "title": "Exercise Governance — Knowledge Check",
+    "pass_mark": 75,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What should governance records contain?",
+        "choices": [
+          "Approvals, scope, contacts, schedule, and stop criteria",
+          "Only a project logo",
+          "Unredacted passwords",
+          "Personal chat exports"
+        ],
+        "answer": "Approvals, scope, contacts, schedule, and stop criteria",
+        "explanation": "Governance records make an exercise accountable."
+      },
+      {
+        "id": "q2",
+        "prompt": "How should evidence be collected?",
+        "choices": [
+          "Minimum necessary, redacted, access-controlled",
+          "Collect all available personal data",
+          "Publish raw logs",
+          "Store secrets in shared documents"
+        ],
+        "answer": "Minimum necessary, redacted, access-controlled",
+        "explanation": "Evidence minimization protects privacy and confidentiality."
+      },
+      {
+        "id": "q3",
+        "prompt": "What should an executive report summarize?",
+        "choices": [
+          "Scope, outcomes, limitations, prioritized risks, owners",
+          "Unverified claims",
+          "Tool screenshots only",
+          "Private credentials"
+        ],
+        "answer": "Scope, outcomes, limitations, prioritized risks, owners",
+        "explanation": "Reports should be decision-ready and evidence-based."
+      },
+      {
+        "id": "q4",
+        "prompt": "Why assign remediation owners and dates?",
+        "choices": [
+          "To make improvements trackable",
+          "To hide responsibility",
+          "To avoid retesting",
+          "To increase report length"
+        ],
+        "answer": "To make improvements trackable",
+        "explanation": "Ownership and deadlines make follow-up measurable."
+      }
+    ]
+  },
+  "ai-security-foundations": {
+    "title": "Ai Security Foundations — Knowledge Check",
+    "pass_mark": 75,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What can be part of an AI system?",
+        "choices": [
+          "Model, data, application, tools, and monitoring",
+          "Only the model name",
+          "Only a browser tab",
+          "Only a GPU"
+        ],
+        "answer": "Model, data, application, tools, and monitoring",
+        "explanation": "Security review should cover the whole system."
+      },
+      {
+        "id": "q2",
+        "prompt": "Which is an AI security concern?",
+        "choices": [
+          "Sensitive data exposure",
+          "Font size",
+          "Keyboard brand",
+          "Screen brightness"
+        ],
+        "answer": "Sensitive data exposure",
+        "explanation": "Data exposure is a core system risk."
+      },
+      {
+        "id": "q3",
+        "prompt": "Why map trust boundaries?",
+        "choices": [
+          "To understand where data and control cross components",
+          "To improve color contrast",
+          "To reduce file size",
+          "To change model branding"
+        ],
+        "answer": "To understand where data and control cross components",
+        "explanation": "Trust boundaries help identify where controls are needed."
+      },
+      {
+        "id": "q4",
+        "prompt": "What is human oversight for?",
+        "choices": [
+          "Reviewing consequential or sensitive decisions",
+          "Replacing every security control",
+          "Sharing all data",
+          "Disabling audit logs"
+        ],
+        "answer": "Reviewing consequential or sensitive decisions",
+        "explanation": "Human oversight is important for high-impact actions."
+      }
+    ]
+  },
+  "llm-application-security": {
+    "title": "Llm Application Security — Knowledge Check",
+    "pass_mark": 75,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "How should retrieved documents be treated?",
+        "choices": [
+          "As untrusted content",
+          "As system instructions",
+          "As verified permissions",
+          "As executable code"
+        ],
+        "answer": "As untrusted content",
+        "explanation": "Retrieved content must not override trusted application policy."
+      },
+      {
+        "id": "q2",
+        "prompt": "Where should data access be enforced?",
+        "choices": [
+          "Before retrieval on the server",
+          "Only in the model prompt",
+          "Only after a response is shown",
+          "In CSS"
+        ],
+        "answer": "Before retrieval on the server",
+        "explanation": "Authorization should be applied before sensitive data enters context."
+      },
+      {
+        "id": "q3",
+        "prompt": "Can model output be the only authorization check?",
+        "choices": [
+          "No",
+          "Yes, always",
+          "Only for admins",
+          "Only for public pages"
+        ],
+        "answer": "No",
+        "explanation": "Application authorization must be deterministic and enforced outside model text."
+      },
+      {
+        "id": "q4",
+        "prompt": "What should happen before generated output triggers an action?",
+        "choices": [
+          "Validate it against strict rules and permissions",
+          "Execute it without review",
+          "Trust any JSON",
+          "Ignore the user's role"
+        ],
+        "answer": "Validate it against strict rules and permissions",
+        "explanation": "Validate outputs before downstream use."
+      }
+    ]
+  },
+  "ai-agent-security": {
+    "title": "Ai Agent Security — Knowledge Check",
+    "pass_mark": 75,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Why are agent tools a security boundary?",
+        "choices": [
+          "They can access external systems or perform actions",
+          "They only change font size",
+          "They cannot access data",
+          "They replace identity systems"
+        ],
+        "answer": "They can access external systems or perform actions",
+        "explanation": "Tool integrations can exercise real permissions."
+      },
+      {
+        "id": "q2",
+        "prompt": "What does least privilege mean for an agent?",
+        "choices": [
+          "Give each tool only required permissions",
+          "Give every tool administrator access",
+          "Share one global key",
+          "Disable approvals"
+        ],
+        "answer": "Give each tool only required permissions",
+        "explanation": "Constrained permissions reduce potential impact."
+      },
+      {
+        "id": "q3",
+        "prompt": "When should human approval be required?",
+        "choices": [
+          "Before sensitive or consequential actions",
+          "Only after an incident",
+          "Never",
+          "For every harmless text response"
+        ],
+        "answer": "Before sensitive or consequential actions",
+        "explanation": "Approval gates protect high-impact operations."
+      },
+      {
+        "id": "q4",
+        "prompt": "What should agent activity logs capture?",
+        "choices": [
+          "Tool calls, approvals, outcomes, and relevant context",
+          "User passwords",
+          "Unrelated personal information",
+          "Only model branding"
+        ],
+        "answer": "Tool calls, approvals, outcomes, and relevant context",
+        "explanation": "Action logs support auditability while minimizing sensitive data."
+      }
+    ]
   }
 }

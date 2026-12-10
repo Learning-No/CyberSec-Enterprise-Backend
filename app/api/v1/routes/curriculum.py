@@ -80,8 +80,8 @@ async def submit_assessment(module_id: str, payload: AssessmentSubmission, user:
     assessment = get_assessment_or_404(module_id)
     questions = assessment["questions"]
     valid_ids = {question["id"] for question in questions}
-    if set(payload.answers) - valid_ids:
-        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="Submission contains unknown question IDs")
+    if set(payload.answers) != valid_ids:
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="Submit one answer for every assessment question")
     correct = sum(1 for question in questions if payload.answers.get(question["id"]) == question["answer"])
     score = round(correct * 100 / len(questions)) if questions else 0
     passed = score >= assessment["pass_mark"]
