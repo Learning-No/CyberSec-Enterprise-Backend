@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def parse_frontmatter(markdown: str) -> tuple[dict[str, Any], str]:
-    if not markdown.startswith("---\\n"):
+    if not markdown.startswith("---\n"):
         raise ValueError("Lesson is missing YAML frontmatter")
     try:
         _, raw, body = markdown.split("---", 2)
@@ -49,17 +49,17 @@ def _plain_text(lines: list[str]) -> str:
             continue
         if value.startswith("|") and set(value.replace("|", "").replace("-", "").replace(":", "").strip()) == set():
             continue
-        if value.startswith("|") and re.fullmatch(r"[| :\\-]+", value):
+        if value.startswith("|") and re.fullmatch(r"[| :\-]+", value):
             continue
-        value = re.sub(r"^#{1,6}\\s+", "", value)
-        value = re.sub(r"^[-*+]\\s+", "• ", value)
-        value = re.sub(r"^\\d+\\.\\s+", "• ", value)
+        value = re.sub(r"^#{1,6}\s+", "", value)
+        value = re.sub(r"^[-*+]\s+", "• ", value)
+        value = re.sub(r"^\d+\.\s+", "• ", value)
         value = value.replace("|", " · ")
-        value = re.sub(r"\\*\\*(.*?)\\*\\*", r"\\1", value)
-        value = re.sub(r"\\*(.*?)\\*", r"\\1", value)
-        value = re.sub(r"`([^`]+)`", r"\\1", value)
+        value = re.sub(r"\*\*(.*?)\*\*", r"\1", value)
+        value = re.sub(r"\*(.*?)\*", r"\1", value)
+        value = re.sub(r"`([^`]+)`", r"\1", value)
         cleaned.append(value)
-    return "\\n".join(cleaned)
+    return "\n".join(cleaned)
 
 
 def parse_sections(body: str) -> tuple[str, list[dict[str, str]], list[str]]:
@@ -67,7 +67,7 @@ def parse_sections(body: str) -> tuple[str, list[dict[str, str]], list[str]]:
     current_title = "Overview"
     current_lines: list[str] = []
     for line in body.splitlines():
-        heading = re.match(r"^##\\s+(.+)$", line)
+        heading = re.match(r"^##\s+(.+)$", line)
         if heading:
             if current_lines:
                 chunks.append((current_title, current_lines))
@@ -86,7 +86,7 @@ def parse_sections(body: str) -> tuple[str, list[dict[str, str]], list[str]]:
             break
     if not intro_text and chunks:
         intro_text = _plain_text(chunks[0][1])
-    summary = next((part.strip() for part in re.split(r"\\n\\s*\\n", intro_text) if part.strip()), intro_text)
+    summary = next((part.strip() for part in re.split(r"\n\s*\n", intro_text) if part.strip()), intro_text)
     summary = summary[:1200]
 
     sections = []
@@ -100,13 +100,13 @@ def parse_sections(body: str) -> tuple[str, list[dict[str, str]], list[str]]:
     key_takeaways: list[str] = []
     for title, lines in chunks:
         if title.lower() == "key takeaways":
-            key_takeaways = [line.strip().lstrip("-* ").strip() for line in lines if re.match(r"^\\s*[-*+]\\s+", line)]
+            key_takeaways = [line.strip().lstrip("-* ").strip() for line in lines if re.match(r"^\s*[-*+]\s+", line)]
             break
     if not key_takeaways:
         for title, lines in chunks:
             if title.lower() == "completion criteria":
                 value = _plain_text(lines)
-                key_takeaways = [part.strip() for part in re.split(r"\\n+", value) if part.strip()]
+                key_takeaways = [part.strip() for part in re.split(r"\n+", value) if part.strip()]
                 break
     return summary, sections, key_takeaways
 
@@ -178,8 +178,8 @@ def main() -> int:
 
     catalog, assessments = build_content(args.content_dir)
     outputs = {
-        args.output_dir / "catalog.json": json.dumps(catalog, indent=2, ensure_ascii=False) + "\\n",
-        args.output_dir / "assessments.json": json.dumps(assessments, indent=2, ensure_ascii=False) + "\\n",
+        args.output_dir / "catalog.json": json.dumps(catalog, indent=2, ensure_ascii=False) + "\n",
+        args.output_dir / "assessments.json": json.dumps(assessments, indent=2, ensure_ascii=False) + "\n",
     }
     stale = []
     for path, expected in outputs.items():
