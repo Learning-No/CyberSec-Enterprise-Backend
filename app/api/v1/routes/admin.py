@@ -63,7 +63,7 @@ async def list_content_releases(_admin: AdminUser, db: DbSession, state: str | N
 
 @router.patch("/content-releases/{release_id}", response_model=ContentReleaseResponse)
 async def review_content_release(release_id: UUID, payload: ContentReleaseReview, admin: AdminUser, db: DbSession):
-    release = await db.get(ContentRelease, release_id)
+    release = await db.scalar(select(ContentRelease).where(ContentRelease.id == release_id).with_for_update())
     if release is None:
         raise HTTPException(status_code=404, detail="Content release request not found")
     if release.status != "pending":
