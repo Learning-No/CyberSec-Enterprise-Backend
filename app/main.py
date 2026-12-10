@@ -13,11 +13,13 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.allowed_origins,
     allow_credentials=True,
-    allow_methods=["GET", "POST", "PATCH"],
+    # DELETE is required by the learner bookmark removal endpoint.
+    allow_methods=["GET", "POST", "PATCH", "DELETE"],
     allow_headers=["Authorization", "Content-Type"],
 )
 
 app.include_router(api_router, prefix="/api/v1")
+
 
 @app.get("/health", tags=["health"])
 async def health() -> dict[str, str]:
