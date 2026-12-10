@@ -38,6 +38,13 @@ async def audit_logs(_admin: AdminUser, db: DbSession, offset: int = Query(defau
 async def submit_content_release(payload: ContentReleaseCreate, user: CurrentUser, db: DbSession):
     if user.role not in {"instructor", "admin"}:
         raise HTTPException(status_code=403, detail="Instructor access is required to submit content for review")
+    from pathlib import Path
+    import json
+    catalog_path = Path(__file__).resolve().parents[3] / "content" / "catalog.json"
+    with catalog_path.open(encoding="utf-8") as stream:
+        module_ids = {item["id"] for item in json.load(stream)["modules"]}
+    if payload.module_id not in module_ids:
+        raise HTTPException(status_code=404, detail="Module not found")
     release = ContentRelease(module_id=payload.module_id, title=payload.title, version=payload.version, change_notes=payload.change_notes, submitted_by=user.id)
     db.add(release)
     await db.flush()
