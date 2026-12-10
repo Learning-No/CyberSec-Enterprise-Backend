@@ -4,7 +4,7 @@ from sqlalchemy import pool
 from sqlalchemy.ext.asyncio import async_engine_from_config
 from app.core.config import settings
 from app.db.base import Base
-from app.models import User, ModuleProgress, LessonBookmark, AssignmentSubmission
+from app.models import User, ModuleProgress, LessonBookmark, AssignmentSubmission, AuditLog, ContentRelease
 
 config = context.config
 if config.config_file_name is not None:
