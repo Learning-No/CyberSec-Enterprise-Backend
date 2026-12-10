@@ -1,0 +1,538 @@
+{
+  "version": "0.2.0",
+  "source": "Learning-No/CyberSec-Enterprise-Content",
+  "modules": [
+    {
+      "id": "web-security-foundations",
+      "domain": "vapt",
+      "title": "Web Security Foundations",
+      "level": "foundation",
+      "objectives": [
+        "Describe HTTP request and response structure",
+        "Explain authentication, authorization, validation, and output encoding",
+        "Recognize common web risk categories and document remediation"
+      ],
+      "lesson": {
+        "summary": "A web application exchanges HTTP requests and responses. Security depends on server-side identity checks, access-control decisions, safe input handling, careful output encoding, secure session handling, and useful logging.",
+        "sections": [
+          {
+            "title": "HTTP request and response",
+            "body": "A request includes a method, path, headers, and sometimes a body. The server returns a status code, headers, and response body. HTTPS protects data in transit but does not make application logic secure."
+          },
+          {
+            "title": "Core application controls",
+            "body": "Authentication verifies identity. Authorization checks permissions. Validation enforces expected formats and business rules. Output encoding prevents untrusted content from being interpreted as active browser content. Enforce these controls on the server."
+          },
+          {
+            "title": "Assessment boundaries",
+            "body": "Before any assessment, confirm written authorization, scope, approved test accounts, permitted methods, schedule, and stop conditions. Use only a deliberately designed local training application or an instructor-provided sandbox."
+          },
+          {
+            "title": "Professional reporting",
+            "body": "Record the affected component, preconditions, expected and observed behavior, non-sensitive evidence, potential impact, recommended remediation, and retest result."
+          }
+        ],
+        "takeaways": [
+          "HTTPS protects transport, not application authorization.",
+          "Client-side UI restrictions are not a security boundary.",
+          "Use written scope and non-sensitive evidence."
+        ]
+      }
+    },
+    {
+      "id": "api-security-foundations",
+      "domain": "vapt",
+      "title": "API Security Foundations",
+      "level": "foundation",
+      "objectives": [
+        "Explain API authentication and authorization",
+        "Recognize excessive data exposure and unsafe input handling",
+        "Document API security controls"
+      ],
+      "lesson": {
+        "summary": "APIs expose application functions and data through defined interfaces. Secure APIs require consistent identity verification, object-level authorization, input validation, output minimization, and careful error handling.",
+        "sections": [
+          {
+            "title": "API request lifecycle",
+            "body": "An API request typically includes a method, endpoint, headers, and optional payload. The server authenticates the caller, authorizes the requested action, validates data, applies business rules, and returns a response."
+          },
+          {
+            "title": "Authorization and data minimization",
+            "body": "Every protected object and action needs a server-side permission check. Return only fields required by the caller's task. Do not rely on hidden client controls."
+          },
+          {
+            "title": "Safe review",
+            "body": "Review documented API contracts and approved test cases in a sandbox. Check whether roles, object ownership, input constraints, and error responses are described and enforced."
+          }
+        ],
+        "takeaways": [
+          "Authentication and authorization solve different problems.",
+          "Minimize response data.",
+          "Validate on the server and log security-relevant events."
+        ]
+      }
+    },
+    {
+      "id": "network-security-foundations",
+      "domain": "vapt",
+      "title": "Network Security Foundations",
+      "level": "foundation",
+      "objectives": [
+        "Explain network services and trust boundaries",
+        "Interpret basic network inventory and traffic metadata",
+        "Prioritize remediation from evidence"
+      ],
+      "lesson": {
+        "summary": "Network security begins with understanding assets, communication paths, trust boundaries, and the business purpose of exposed services.",
+        "sections": [
+          {
+            "title": "Network building blocks",
+            "body": "Hosts communicate through network interfaces, addressing, routing, and transport protocols. Services listen for and process requests. Firewalls and segmentation controls limit communication paths."
+          },
+          {
+            "title": "Defensive visibility",
+            "body": "Asset inventories, approved configuration records, and network-flow metadata help teams understand expected communication. Review changes against documented ownership and business need."
+          },
+          {
+            "title": "Prioritization",
+            "body": "Prioritize remediation using asset importance, exposure, exploitability evidence, compensating controls, and business impact. Record assumptions and uncertainty."
+          }
+        ],
+        "takeaways": [
+          "Know asset ownership and expected service purpose.",
+          "Use approved inventories and telemetry.",
+          "Prioritize based on evidence and business risk."
+        ]
+      }
+    },
+    {
+      "id": "android-security-foundations",
+      "domain": "vapt",
+      "title": "Android Security Foundations",
+      "level": "intermediate",
+      "objectives": [
+        "Explain Android application components",
+        "Describe secure local data storage and transport",
+        "Review mobile application security findings"
+      ],
+      "lesson": {
+        "summary": "Android application security reviews examine app components, permissions, local data handling, transport protection, and platform integration.",
+        "sections": [
+          {
+            "title": "Application structure",
+            "body": "Android apps contain components such as activities, services, broadcast receivers, and content providers. Component exposure should match the app's intended functionality."
+          },
+          {
+            "title": "Data protection",
+            "body": "Sensitive information should be minimized, protected using platform-supported storage controls, and excluded from logs. Network communication should use modern transport protection."
+          },
+          {
+            "title": "Review and reporting",
+            "body": "Use an authorized test build and documented review checklist. Record app version, device context, expected behavior, evidence without secrets, and remediation."
+          }
+        ],
+        "takeaways": [
+          "Request only necessary permissions.",
+          "Protect sensitive local data and logs.",
+          "Review exported components and transport settings within authorized builds."
+        ]
+      }
+    },
+    {
+      "id": "infrastructure-security-foundations",
+      "domain": "vapt",
+      "title": "Infrastructure Security Foundations",
+      "level": "intermediate",
+      "objectives": [
+        "Explain infrastructure attack surface management",
+        "Review configuration and patch evidence",
+        "Write actionable infrastructure findings"
+      ],
+      "lesson": {
+        "summary": "Infrastructure security is a continuous process of asset ownership, configuration review, patch governance, access control, and evidence-based remediation.",
+        "sections": [
+          {
+            "title": "Asset and configuration baseline",
+            "body": "Maintain an inventory of systems, owners, operating environments, exposed services, and approved configurations."
+          },
+          {
+            "title": "Patch and vulnerability management",
+            "body": "Track vendor advisories, affected versions, business criticality, exposure, mitigations, and remediation deadlines. Validate fixes through approved change processes."
+          },
+          {
+            "title": "Finding quality",
+            "body": "A useful finding explains the affected asset, evidence, risk, business impact, recommended fix, owner, and retest status."
+          }
+        ],
+        "takeaways": [
+          "Inventory and ownership come first.",
+          "Use approved configuration and patch evidence.",
+          "Make remediation measurable and verifiable."
+        ]
+      }
+    },
+    {
+      "id": "windows-security",
+      "domain": "enterprise",
+      "title": "Windows Security",
+      "level": "foundation",
+      "objectives": [
+        "Explain Windows identity and access controls",
+        "Review host security configuration",
+        "Interpret relevant security events"
+      ],
+      "lesson": {
+        "summary": "Windows security combines identity, privilege boundaries, endpoint configuration, updates, and event visibility.",
+        "sections": [
+          {
+            "title": "Identity and privileges",
+            "body": "Use named accounts, least privilege, strong authentication, and controlled administrative access. Separate routine user activity from privileged administration."
+          },
+          {
+            "title": "Host hardening",
+            "body": "Maintain supported versions, security updates, endpoint protection, host firewall policy, and secure configuration baselines."
+          },
+          {
+            "title": "Event review",
+            "body": "Review authentication, privilege, policy, and endpoint events in context. Correlate timestamps and asset ownership while avoiding unnecessary exposure of personal data."
+          }
+        ],
+        "takeaways": [
+          "Apply least privilege.",
+          "Maintain secure baselines and updates.",
+          "Correlate event evidence before drawing conclusions."
+        ]
+      }
+    },
+    {
+      "id": "linux-security",
+      "domain": "enterprise",
+      "title": "Linux Security",
+      "level": "foundation",
+      "objectives": [
+        "Explain Linux users, groups, and permissions",
+        "Review service and system configuration",
+        "Identify defensive hardening opportunities"
+      ],
+      "lesson": {
+        "summary": "Linux host security relies on account hygiene, file permissions, service minimization, patching, logging, and controlled administrative access.",
+        "sections": [
+          {
+            "title": "Users and permissions",
+            "body": "Users and groups determine access to files and processes. Review ownership and permissions against documented service requirements."
+          },
+          {
+            "title": "Services and updates",
+            "body": "Keep systems supported and patched. Disable unnecessary services through approved change management and document dependencies."
+          },
+          {
+            "title": "Logging and hardening",
+            "body": "Protect logs, synchronize time, monitor important authentication and service events, and apply a maintained hardening baseline."
+          }
+        ],
+        "takeaways": [
+          "Use least privilege for accounts and services.",
+          "Patch and minimize exposed services.",
+          "Protect logs and preserve useful context."
+        ]
+      }
+    },
+    {
+      "id": "identity-and-directory-services",
+      "domain": "enterprise",
+      "title": "Identity and Directory Services",
+      "level": "intermediate",
+      "objectives": [
+        "Explain directory identity concepts",
+        "Review authentication and authorization design",
+        "Recommend least-privilege improvements"
+      ],
+      "lesson": {
+        "summary": "Directory services centralize identities, groups, authentication, and policy. Their security depends on clear ownership and carefully governed privilege.",
+        "sections": [
+          {
+            "title": "Directory concepts",
+            "body": "Directories organize users, groups, computers, and policy. Group membership and delegated administration influence access across an organization."
+          },
+          {
+            "title": "Access governance",
+            "body": "Review privileged groups, service identities, stale accounts, authentication requirements, and approval records."
+          },
+          {
+            "title": "Defensive recommendations",
+            "body": "Use least privilege, separate administrative identities, periodic access reviews, and monitored changes to privileged membership."
+          }
+        ],
+        "takeaways": [
+          "Know which identities hold privileged access.",
+          "Review access regularly.",
+          "Monitor and document privilege changes."
+        ]
+      }
+    },
+    {
+      "id": "internal-network-security",
+      "domain": "enterprise",
+      "title": "Internal Network Security",
+      "level": "intermediate",
+      "objectives": [
+        "Map enterprise trust boundaries conceptually",
+        "Review segmentation and access-control evidence",
+        "Prioritize defensive validation"
+      ],
+      "lesson": {
+        "summary": "Internal network security reduces unnecessary trust between users, workloads, and critical systems through segmentation and monitored access.",
+        "sections": [
+          {
+            "title": "Trust boundaries",
+            "body": "Document network zones, system owners, data sensitivity, and required communication paths."
+          },
+          {
+            "title": "Segmentation review",
+            "body": "Compare firewall and access-control policies with approved business flows. Identify broad rules that lack clear owners or justification."
+          },
+          {
+            "title": "Validation and reporting",
+            "body": "Use approved architecture documents and benign validation methods. Record expected flows, observed policy, risk, and remediation owner."
+          }
+        ],
+        "takeaways": [
+          "Map required communication before changing controls.",
+          "Limit unnecessary east-west access.",
+          "Review policy changes with owners."
+        ]
+      }
+    },
+    {
+      "id": "cloud-security",
+      "domain": "enterprise",
+      "title": "Cloud Security",
+      "level": "intermediate",
+      "objectives": [
+        "Explain shared responsibility",
+        "Review identity, storage, and network configuration",
+        "Document cloud security risks"
+      ],
+      "lesson": {
+        "summary": "Cloud security is shared between the provider and customer. Customer responsibilities commonly include identity, data, configuration, workload security, and monitoring.",
+        "sections": [
+          {
+            "title": "Shared responsibility",
+            "body": "The provider secures underlying cloud infrastructure while customers remain responsible for controls determined by the service model and configuration."
+          },
+          {
+            "title": "Core control areas",
+            "body": "Review identity permissions, public exposure, storage policies, network boundaries, encryption settings, logging, and backup coverage."
+          },
+          {
+            "title": "Governance",
+            "body": "Use approved policy baselines, change review, asset ownership, and continuous monitoring. Avoid placing credentials or sensitive data in source control."
+          }
+        ],
+        "takeaways": [
+          "Understand service-specific responsibility.",
+          "Apply least privilege to cloud identities.",
+          "Review storage exposure and audit coverage."
+        ]
+      }
+    },
+    {
+      "id": "adversary-simulation-planning",
+      "domain": "red-team",
+      "title": "Adversary Simulation Planning",
+      "level": "intermediate",
+      "objectives": [
+        "Define written scope and rules of engagement",
+        "Map simulation objectives to defensive outcomes",
+        "Plan safety stops and stakeholder communications"
+      ],
+      "lesson": {
+        "summary": "A responsible security exercise is a governed validation activity with documented approvals, scope, constraints, safety checks, and defensive learning goals.",
+        "sections": [
+          {
+            "title": "Authorization and scope",
+            "body": "Record accountable approvers, systems in scope, excluded assets, permitted activities, time windows, emergency contacts, and stop conditions."
+          },
+          {
+            "title": "Defensive objectives",
+            "body": "Translate business questions into measurable detection, response, and resilience outcomes. Prefer benign simulations that do not access real user data or disrupt services."
+          },
+          {
+            "title": "Exercise control",
+            "body": "Maintain a communications plan, change record, evidence log, and immediate stop process if safety boundaries are reached."
+          }
+        ],
+        "takeaways": [
+          "Written authorization is mandatory.",
+          "Define measurable defensive outcomes.",
+          "Maintain stop conditions and stakeholder communication."
+        ]
+      }
+    },
+    {
+      "id": "security-telemetry-and-detection",
+      "domain": "red-team",
+      "title": "Security Telemetry and Detection",
+      "level": "intermediate",
+      "objectives": [
+        "Explain endpoint and network telemetry",
+        "Map behaviors to defensive detection opportunities",
+        "Evaluate detection coverage using benign test events"
+      ],
+      "lesson": {
+        "summary": "Security telemetry helps defenders understand system activity and evaluate whether monitoring controls provide useful, timely evidence.",
+        "sections": [
+          {
+            "title": "Telemetry sources",
+            "body": "Endpoint, identity, application, and network records provide different views. Reliable timestamps, asset identity, and consistent fields support correlation."
+          },
+          {
+            "title": "Detection design",
+            "body": "Define the behavior of interest, required data sources, expected alert context, false-positive considerations, and response owner."
+          },
+          {
+            "title": "Benign validation",
+            "body": "Use approved test events and vendor-provided simulations to confirm collection and alert routing without deploying harmful activity."
+          }
+        ],
+        "takeaways": [
+          "Collect only useful and governed telemetry.",
+          "Document detection logic and ownership.",
+          "Validate with benign test events."
+        ]
+      }
+    },
+    {
+      "id": "exercise-governance",
+      "domain": "red-team",
+      "title": "Exercise Governance and Reporting",
+      "level": "intermediate",
+      "objectives": [
+        "Document approvals and constraints",
+        "Track exercise risks and decisions",
+        "Produce an evidence-based executive report"
+      ],
+      "lesson": {
+        "summary": "Exercise governance protects people, systems, and business operations while ensuring that results lead to measurable improvements.",
+        "sections": [
+          {
+            "title": "Governance records",
+            "body": "Keep approvals, scope, contacts, schedule, risk assessment, permitted methods, and stop criteria together in a controlled record."
+          },
+          {
+            "title": "Evidence handling",
+            "body": "Collect the minimum evidence needed, redact secrets and personal information, restrict access, and follow retention requirements."
+          },
+          {
+            "title": "Reporting",
+            "body": "Summarize objective, scope, outcomes, limitations, prioritized risks, owners, and follow-up dates for technical and executive audiences."
+          }
+        ],
+        "takeaways": [
+          "Keep approvals and decisions traceable.",
+          "Minimize and protect evidence.",
+          "Assign owners and dates to improvements."
+        ]
+      }
+    },
+    {
+      "id": "ai-security-foundations",
+      "domain": "ai-security",
+      "title": "AI Security Foundations",
+      "level": "foundation",
+      "objectives": [
+        "Explain AI system components and trust boundaries",
+        "Identify data and model risk categories",
+        "Describe responsible AI security review"
+      ],
+      "lesson": {
+        "summary": "AI systems combine models, data, prompts, tools, infrastructure, and users. Security reviews should map trust boundaries and the consequences of model or data misuse.",
+        "sections": [
+          {
+            "title": "AI system components",
+            "body": "A deployed AI system may include training data, model weights, inference services, application logic, retrieval sources, tools, and monitoring."
+          },
+          {
+            "title": "Risk categories",
+            "body": "Consider data exposure, integrity, availability, unsafe outputs, supply-chain concerns, and excessive permissions granted to connected systems."
+          },
+          {
+            "title": "Responsible review",
+            "body": "Define intended use, prohibited use, data classification, evaluation criteria, human oversight, and escalation paths."
+          }
+        ],
+        "takeaways": [
+          "Map the full AI system, not only the model.",
+          "Protect data and connected tools.",
+          "Keep human oversight for consequential actions."
+        ]
+      }
+    },
+    {
+      "id": "llm-application-security",
+      "domain": "ai-security",
+      "title": "LLM Application Security",
+      "level": "intermediate",
+      "objectives": [
+        "Explain prompt and context handling risks",
+        "Review data access and output validation controls",
+        "Design safe evaluation cases"
+      ],
+      "lesson": {
+        "summary": "LLM applications need security controls around instructions, retrieved context, user data, tool access, and generated output.",
+        "sections": [
+          {
+            "title": "Trust boundaries",
+            "body": "Treat user input, retrieved documents, model output, and tool responses as separate trust zones. Do not assume model text is a reliable authorization decision."
+          },
+          {
+            "title": "Data and output controls",
+            "body": "Apply access checks before retrieval, minimize sensitive context, validate structured outputs, and constrain downstream actions."
+          },
+          {
+            "title": "Evaluation",
+            "body": "Use safe test cases to check policy adherence, data isolation, output quality, and correct handling of untrusted content."
+          }
+        ],
+        "takeaways": [
+          "Never use model output as the sole permission check.",
+          "Enforce data access before retrieval.",
+          "Validate outputs before downstream use."
+        ]
+      }
+    },
+    {
+      "id": "ai-agent-security",
+      "domain": "ai-security",
+      "title": "AI Agent Security",
+      "level": "intermediate",
+      "objectives": [
+        "Explain agent tools and delegated permissions",
+        "Review approval boundaries and action logging",
+        "Recommend least-privilege agent design"
+      ],
+      "lesson": {
+        "summary": "AI agents can call tools and take actions. Their security depends on strict permissions, explicit approval for consequential actions, and complete auditability.",
+        "sections": [
+          {
+            "title": "Agent architecture",
+            "body": "An agent may combine a model, planner, memory, tools, and external services. Each tool connection creates a trust boundary."
+          },
+          {
+            "title": "Permission design",
+            "body": "Grant the minimum required permissions, scope credentials, separate read and write capabilities, and require human confirmation for sensitive changes."
+          },
+          {
+            "title": "Monitoring and recovery",
+            "body": "Log tool calls and approvals, provide revocation controls, set usage limits, and test safe failure and recovery behavior."
+          }
+        ],
+        "takeaways": [
+          "Treat tools as privileged integrations.",
+          "Use least privilege and approval gates.",
+          "Log actions and provide revocation."
+        ]
+      }
+    }
+  ]
+}
