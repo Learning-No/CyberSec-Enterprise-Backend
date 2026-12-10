@@ -6,6 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.api.deps import AdminUser
 from app.db.session import get_db
 from app.models.user import User
+from app.models.audit_log import AuditLog
 from app.schemas.users import AccountStatusUpdateRequest, AdminUserResponse, RoleUpdateRequest
 
 router = APIRouter(prefix="/users", tags=["user administration"])
@@ -33,7 +34,9 @@ async def update_user_role(
     user = await db.get(User, user_id)
     if user is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
+    previous_role = user.role
     user.role = payload.role
+    db.add(AuditLog(actor_id=admin.id, action="user.role_updated", target_type="user", target_id=str(user.id), details={"previous_role": previous_role, "new_role": payload.role}))
     await db.commit()
     await db.refresh(user)
     return AdminUserResponse.model_validate(user)
@@ -50,7 +53,9 @@ async def update_user_status(
     user = await db.get(User, user_id)
     if user is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
+    previous_status = user.is_active
     user.is_active = payload.is_active
+    db.add(AuditLog(actor_id=admin.id, action="user.status_updated", target_type="user", target_id=str(user.id), details={"previous_is_active": previous_status, "is_active": payload.is_active}))
     await db.commit()
     await db.refresh(user)
     return AdminUserResponse.model_validate(user)
